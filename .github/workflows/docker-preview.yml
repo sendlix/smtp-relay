@@ -39,7 +39,7 @@ jobs:
       - name: Build and push preview image
         uses: docker/build-push-action@v7
         with:
-          context: ./Sendlix.Smpt.Relay
+          context: ./Sendlix.Smtp.Relay
           push: ${{ github.event_name == 'push' }}
           tags: ${{ steps.meta-preview.outputs.tags }}
           labels: ${{ steps.meta-preview.outputs.labels }}
