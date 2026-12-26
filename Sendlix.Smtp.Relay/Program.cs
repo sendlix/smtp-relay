@@ -31,7 +31,7 @@ builder.Services.AddSingleton<IUserAuthenticator, UserAuthenticator>();
 builder.Services.AddSingleton<IMailboxFilter, MailboxFilter>();
 builder.Services.AddMemoryCache();
 
-foreach(string httpclient in new string[] { "email", "auth" })
+foreach (string httpclient in new string[] { "email", "auth" })
 {
     builder.Services.AddHttpClient(httpclient)
     .ConfigurePrimaryHttpMessageHandler(() => new SocketsHttpHandler
@@ -47,6 +47,7 @@ builder.Services.AddGrpcClient<Email.EmailClient>("auth", (o) => { o.Address = n
 
 if (builder.Configuration.GetValue<string>("ServerCertificatePath") is string certPath && !string.IsNullOrEmpty(certPath))
 {
+    builder.Services.AddSingleton(TimeProvider.System);
     builder.Services.AddSingleton<ICertificateFactory, SmtpCertificateProvider>();
 }
 
