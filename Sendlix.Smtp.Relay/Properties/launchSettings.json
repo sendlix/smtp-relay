@@ -1,0 +1,16 @@
+{
+  "profiles": {
+    "Sendlix.Smtp.Relay Test": {
+      "commandName": "Project",
+      "commandLineArgs": "Testmode=True",
+      "environmentVariables": {
+        "authorizedSenders:0": "test"
+      }
+    },
+    "Sendlix.Smtp.Relay": {
+      "commandName": "Project",
+      "environmentVariables": {
+      }
+    }
+  }
+}

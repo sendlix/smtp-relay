@@ -1,9 +1,9 @@
 ﻿
 Microsoft Visual Studio Solution File, Format Version 12.00
 # Visual Studio Version 18
-VisualStudioVersion = 18.3.11527.330 d18.3
+VisualStudioVersion = 18.3.11527.330
 MinimumVisualStudioVersion = 10.0.40219.1
-Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Sendlix.Smpt.Relay", "Sendlix.Smpt.Relay\Sendlix.Smpt.Relay.csproj", "{8D2191BD-819D-439D-A691-4DA364FFD53C}"
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Sendlix.Smtp.Relay", "Sendlix.Smtp.Relay\Sendlix.Smtp.Relay.csproj", "{8D2191BD-819D-439D-A691-4DA364FFD53C}"
 EndProject
 Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "Solution Items", "Solution Items", "{84D27F74-D2BA-6C25-2661-968F101900D9}"
 	ProjectSection(SolutionItems) = preProject
@@ -11,6 +11,8 @@ Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "Solution Items", "Solution 
 		README.md = README.md
 		renovate.json = renovate.json
 	EndProjectSection
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Sendlix.Smtp.Relay.Tests", "Sendlix.Smtp.Relay.Tests\Sendlix.Smtp.Relay.Tests.csproj", "{8C35959D-7E59-40B3-ADD4-F0A04FFC4E33}"
 EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
@@ -22,6 +24,10 @@ Global
 		{8D2191BD-819D-439D-A691-4DA364FFD53C}.Debug|Any CPU.Build.0 = Debug|Any CPU
 		{8D2191BD-819D-439D-A691-4DA364FFD53C}.Release|Any CPU.ActiveCfg = Release|Any CPU
 		{8D2191BD-819D-439D-A691-4DA364FFD53C}.Release|Any CPU.Build.0 = Release|Any CPU
+		{8C35959D-7E59-40B3-ADD4-F0A04FFC4E33}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{8C35959D-7E59-40B3-ADD4-F0A04FFC4E33}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{8C35959D-7E59-40B3-ADD4-F0A04FFC4E33}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{8C35959D-7E59-40B3-ADD4-F0A04FFC4E33}.Release|Any CPU.Build.0 = Release|Any CPU
 	EndGlobalSection
 	GlobalSection(SolutionProperties) = preSolution
 		HideSolutionNode = FALSE

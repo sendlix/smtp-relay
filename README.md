@@ -8,7 +8,7 @@ The Sendlix SMTP Relay is a lightweight application that bridges your applicatio
 
 ### Prerequisites
 
-- .NET 9 or later
+- .NET 11 or later
 
 ### Steps
 
@@ -19,7 +19,7 @@ The Sendlix SMTP Relay is a lightweight application that bridges your applicatio
    Unpack the downloaded file into a directory of your choice.
 
 3. **Configure**  
-   Set up the relay using environment variables or a configuration file (refer to the [Configuration](#configuration) section).
+   Set up the relay using environment variables
 
 ## Configuration
 
@@ -28,19 +28,15 @@ The Sendlix SMTP Relay can be configured using environment variables. All settin
 - `ListenAddress`: The IP address the relay binds to (default: `127.0.0.1`).
 - `Port`: The port the relay listens on (default: `587` and `465`).
 - `ServerCertificatePath`: Path to an SSL certificate in PKCS12 format (optional).
-- `Auth:Username`: Username for Sendlix API authentication.
-- `Auth:ApiKey`: API key for Sendlix API authentication.
-- `Auth:ApiKeyPath`: Path to a file containing the API key (alternative to `Auth:ApiKey`).
-- `AuthorizedSenders:x`: List of email addresses allowed to send emails through the relay (where `x` is a zero-based index).
-
-The `Auth:*` settings allow you to define default credentials for the relay. This enables clients to send emails without authenticating, as the relay will handle authentication with Sendlix on their behalf.
+- `ServerCertificatePassword`: Password for the SSL certificate (optional).
+- `AuthorizedSenders:x`: List of user identifiers allowed to send emails through the relay (where `x` is a zero-based index).
 
 ### Example Configuration
 
 ```bash
 ListenAddress=0.0.0.0
 Port=587
-AuthorizedSenders:0=sendlix.com
+AuthorizedSenders:0=YourUserIdentifier
 ```
 
 ## Usage

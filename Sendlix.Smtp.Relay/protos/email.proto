@@ -14,7 +14,6 @@ message EmlMailRequest {
 
 message SendEmailResponse {
   repeated string message = 1;
-  int64 emailsLeft = 2;
 }
 
 enum EmailVerification {

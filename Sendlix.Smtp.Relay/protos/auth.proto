@@ -13,7 +13,8 @@ message AuthResponse {
 	google.protobuf.Timestamp expires = 2;
 	repeated string scopes = 3;
 	repeated string domains = 4;
-	bool isPlus = 5;
+	bool isPlus = 5;	
+	string userId = 6;
 }
 
 message AuthRequest {
