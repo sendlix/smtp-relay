@@ -8,9 +8,16 @@
       }
     },
     "Sendlix.Smtp.Relay": {
-      "commandName": "Project",
+      "commandName": "Project"
+    },
+    "WSL": {
+      "commandName": "WSL2",
       "environmentVariables": {
-      }
+        "testmode": "true",
+        "port": "8080",
+        "io_engine": "io_uring"
+      },
+      "distributionName": ""
     }
   }
 }

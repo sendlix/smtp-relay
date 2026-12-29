@@ -8,14 +8,13 @@ using Sendlix.Smtp.Relay.Clients;
 using Sendlix.Smtp.Relay.Factorys;
 using Sendlix.Smtp.Relay.Handler;
 using Sendlix.Smtp.Relay.Options;
+using Sendlix.Smtp.Relay.Uring;
 using SmtpServer;
 using SmtpServer.Authentication;
 using SmtpServer.Storage;
 using MailboxFilter = Sendlix.Smtp.Relay.SmtpServices.MailboxFilter;
 using MessageStore = Sendlix.Smtp.Relay.SmtpServices.MessageStore;
 using UserAuthenticator = Sendlix.Smtp.Relay.SmtpServices.UserAuthenticator;
-
-
 
 
 HostApplicationBuilder builder = Host.CreateApplicationBuilder(args);
@@ -31,9 +30,15 @@ builder.Services.AddSingleton<IUserAuthenticator, UserAuthenticator>();
 builder.Services.AddSingleton<IMailboxFilter, MailboxFilter>();
 builder.Services.AddMemoryCache();
 
-foreach (string httpclient in new string[] { "email", "auth" })
+if(builder.Configuration.GetValue<string>("io_engine") == "io_uring")
 {
-    builder.Services.AddHttpClient(httpclient)
+    builder.Services.AddUringRelay();
+}
+
+
+foreach (string httpClient in new string[] { "email", "auth" })
+{
+    builder.Services.AddHttpClient(httpClient)
     .ConfigurePrimaryHttpMessageHandler(() => new SocketsHttpHandler
     {
         EnableMultipleHttp2Connections = true,
@@ -62,7 +67,6 @@ else
 builder.Services.AddHostedService<SmtpHost>();
 
 IHost app = builder.Build();
-
 
 ILogger<Program> logger = app.Services.GetRequiredService<ILogger<Program>>();
 
