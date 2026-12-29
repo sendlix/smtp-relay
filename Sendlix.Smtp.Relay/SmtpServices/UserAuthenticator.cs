@@ -27,7 +27,7 @@ public partial class UserAuthenticator(IHandler handler, ILogger<UserAuthenticat
             if (!UserRecord.TryFrom(authResponse, user, out UserRecord record))
                 ThrowInvalidUsernameFormatException();
 
-            Regex? regex = smtpConfig.Value.AuthorizedSendersRegex;
+            Regex? regex = smtpConfig.Value.GetAuthorizedSendersRegex();
             if (regex is not null && !regex.IsMatch(authResponse.UserId))
             {
                 LogUserAuthenticationFailedReason(authResponse.UserId, regex.ToString());

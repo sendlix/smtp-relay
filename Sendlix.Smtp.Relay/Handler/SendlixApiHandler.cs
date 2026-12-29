@@ -69,7 +69,7 @@ public partial class SendlixApiHandler(IOptions<SmtpRelayOption> options, IMemor
 
         try
         {
-            AuthResponse res = await authClient.GetJwtTokenAsync(request, Options.AuthMetadata, cancellationToken: token);
+            AuthResponse res = await authClient.GetJwtTokenAsync(request, Options.GetAuthMetadata(), cancellationToken: token);
             if (!res.Scopes.Contains("sender"))
                 throw new ArgumentException("API key does not have permission to access the SMTP relay", nameof(apiKey));
 
@@ -96,7 +96,7 @@ public partial class SendlixApiHandler(IOptions<SmtpRelayOption> options, IMemor
         EmlMailRequest mail = new()
         {
             AdditionalInfos = record.AdditionalInfos,
-            Mail = eml.IsSingleSegment ? UnsafeByteOperations.UnsafeWrap(eml.First) : ByteString.CopyFrom(eml.ToArray())
+            Mail =  UnsafeByteOperations.UnsafeWrap(eml.IsSingleSegment ? eml.First : eml.ToArray().AsMemory())
         };
 
         Metadata entries = new()

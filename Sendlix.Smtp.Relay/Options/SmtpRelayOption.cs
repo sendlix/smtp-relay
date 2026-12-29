@@ -24,16 +24,14 @@ public class SmtpRelayOption
     public string Header { get; set; } = "";
     private string[] authorizedSenders = [];
 
-    public Metadata AuthMetadata
+    public Metadata GetAuthMetadata()
     {
-        get
-        {
-            string[] s = Header.Split(":");
-            return s.Length == 2 ? new() { { s[0], s[1] } } : [];
-        }
+        string[] s = Header.Split(":");
+        return s.Length == 2 ? new() { { s[0], s[1] } } : [];
     }
+
     private Lazy<Regex>? authorizedSendersRegex = null;
-    public Regex? AuthorizedSendersRegex => authorizedSendersRegex?.Value;
+    public Regex? GetAuthorizedSendersRegex() => authorizedSendersRegex?.Value;
 
 
 
